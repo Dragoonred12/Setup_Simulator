@@ -1,0 +1,150 @@
+/* css/global.css */
+
+/* 1. VARIÁVEIS DO SISTEMA  */
+:root {
+    --bg-principal: #121214;
+    --bg-secundario: #1a1a1e;
+    --bg-card: #202024;
+    
+    --texto-principal: #e1e1e6;
+    --texto-secundario: #a8a8b3;
+    
+    --cor-primaria: #4ea8de;
+    --cor-primaria-hover: #3a86c8;
+    --cor-sucesso: #04d361;
+    --cor-sucesso-hover: #029945;
+    
+    --fonte-principal: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    --espacamento: 20px;
+    --borda-raio: 8px;
+}
+
+/* 2. RESET E REGRAS ERGONÔMICAS */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box; /* Previne erros */
+}
+
+body {
+    background-color: var(--bg-principal);
+    color: var(--texto-principal);
+    font-family: var(--fonte-principal);
+    line-height: 1.6; 
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+/* 3. CONTAINERS */
+.container {
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 var(--espacamento);
+}
+
+/* 4. CABEÇALHO PRINCIPAL */
+.cabecalho-principal {
+    background-color: var(--bg-secundario);
+    padding: var(--espacamento) 0;
+    border-bottom: 1px solid #29292e;
+}
+
+.cabecalho-principal .container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 15px;
+}
+
+.cabecalho-principal h1 {
+    font-size: 1.5rem;
+    color: var(--cor-primaria);
+}
+
+/* Indicador de Etapas */
+nav {
+    display: flex;
+    gap: 10px;
+    font-size: 0.9rem;
+    color: var(--texto-secundario);
+}
+
+.etapa.ativa {
+    color: var(--cor-primaria);
+    font-weight: bold;
+}
+
+/* 5. ÁREA DE CONTEÚDO (MAIN) */
+main {
+    flex: 1;
+    padding: 40px 0;
+}
+
+.hero-section, .secao-produtos {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.hero-section h2, .secao-produtos h2 {
+    font-size: 2rem;
+    margin-bottom: 10px;
+}
+
+.hero-section p, .secao-produtos p {
+    color: var(--texto-secundario);
+    max-width: 600px;
+    margin: 0 auto 30px auto;
+}
+
+/* 6. GRID DE PRODUTOS */
+.grid-produtos {
+    display: grid;
+    grid-template-columns: 1fr; /* Mobile: 1 coluna */
+    gap: var(--espacamento);
+    margin-top: 30px;
+}
+
+/* 7. BARRA DE NAVEGAÇÃO INFERIOR */
+.acoes-navegacao {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 40px;
+    padding-top: 20px;
+    border-top: 1px solid #29292e;
+}
+
+/* 8. RODAPÉ */
+footer {
+    background-color: var(--bg-secundario);
+    padding: var(--espacamento) 0;
+    text-align: center;
+    font-size: 0.85rem;
+    color: var(--texto-secundario);
+    border-top: 1px solid #29292e;
+}
+
+/* ==========================================================================
+    (Responsividade para Tablet e Desktop)
+   ========================================================================== */
+
+/* Tablets */
+@media (min-width: 768px) {
+    .cabecalho-principal .container {
+        flex-direction: row;
+        justify-content: space-between;
+    }
+    
+    .grid-produtos {
+        grid-template-columns: repeat(2, 1fr); /* Tablet: 2 colunas */
+    }
+}
+
+/* Desktops */
+@media (min-width: 1024px) {
+    .grid-produtos {
+        grid-template-columns: repeat(3, 1fr); /* Desktop: 3 colunas */
+    }
+}

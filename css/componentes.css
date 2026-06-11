@@ -1,0 +1,121 @@
+/* css/componentes.css */
+
+/* 1. ESTILO DOS CARDS */
+.card-produto {
+    background-color: var(--bg-card);
+    border: 2px solid transparent; /* Reserva espaço para a borda de seleção */
+    border-radius: var(--borda-raio);
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    text-align: left;
+    transition: transform 0.2s ease, border-color 0.2s ease;
+}
+
+.card-produto:hover {
+    transform: translateY(-4px); /* Feedback visual */
+}
+
+/* Estado Selecionado */
+.card-produto.selecionado {
+    border-color: var(--cor-primaria);
+    background-color: #24242d;
+}
+
+.card-info h3 {
+    font-size: 1.2rem;
+    margin-bottom: 8px;
+    color: var(--texto-principal);
+}
+
+.card-info .detalhes {
+    font-size: 0.9rem;
+    color: var(--texto-secundario);
+    margin-bottom: 16px;
+}
+
+.card-info .preco {
+    font-size: 1.4rem;
+    font-weight: bold;
+    color: var(--cor-sucesso);
+    margin-bottom: 20px;
+}
+
+/* 2. BOTÕES INTERATIVOS */
+.btn-primario, .btn-secundario, .btn-selecionar {
+    display: inline-block;
+    text-decoration: none;
+    font-weight: bold;
+    font-size: 0.95rem;
+    padding: 12px 24px;
+    border-radius: var(--borda-raio);
+    cursor: pointer;
+    transition: background-color 0.15s ease;
+    border: none;
+    text-align: center;
+}
+
+.btn-primario {
+    background-color: var(--cor-primaria);
+    color: #121214;
+}
+
+.btn-primario:hover {
+    background-color: var(--cor-primaria-hover);
+}
+
+.btn-secundario {
+    background-color: transparent;
+    color: var(--texto-secundario);
+    border: 1px solid #29292e;
+}
+
+.btn-secundario:hover {
+    background-color: var(--bg-secundario);
+    color: var(--texto-principal);
+}
+
+.btn-selecionar {
+    background-color: #29292e;
+    color: var(--texto-principal);
+    width: 100%;
+}
+
+.btn-selecionar:hover {
+    background-color: #323238;
+}
+
+/* Botão Selecionado */
+.card-produto.selecionado .btn-selecionar {
+    background-color: var(--cor-sucesso);
+    color: #121214;
+}
+
+.card-produto.selecionado .btn-selecionar:hover {
+    background-color: var(--cor-sucesso-hover);
+}
+
+.controle-quantidade {
+    display: flex;
+    gap: 10px;
+    margin-top: 15px;
+}
+
+.input-qtd {
+    width: 60px;
+    padding: 8px;
+    background-color: #121214;
+    border: 1px solid #29292e;
+    color: var(--texto-principal);
+    border-radius: var(--borda-raio);
+    text-align: center;
+    font-size: 1rem;
+}
+
+.feedback-add {
+    color: var(--cor-sucesso);
+    font-size: 0.85rem;
+    margin-top: 5px;
+    min-height: 20px; /* Evita que o card pule de tamanho */
+}
