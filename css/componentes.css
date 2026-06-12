@@ -1,121 +1,87 @@
-/* css/componentes.css */
-
-/* 1. ESTILO DOS CARDS */
-.card-produto {
-    background-color: var(--bg-card);
-    border: 2px solid transparent; /* Reserva espaço para a borda de seleção */
-    border-radius: var(--borda-raio);
-    padding: 24px;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    text-align: left;
-    transition: transform 0.2s ease, border-color 0.2s ease;
+/* NAVEGAÇÃO (TABS) */
+.nav-tabs { 
+    display: flex; gap: 10px; overflow-x: auto; padding-bottom: 15px; margin-bottom: 25px;
+    border-bottom: var(--border-tech); scrollbar-width: thin; scrollbar-color: var(--cyan-neon) transparent;
 }
-
-.card-produto:hover {
-    transform: translateY(-4px); /* Feedback visual */
+.tab-btn {
+    background: transparent; border: none; color: var(--text-muted);
+    font-family: var(--font-tech); font-size: 0.75rem; text-transform: uppercase; letter-spacing: 1px;
+    padding: 10px 15px; cursor: pointer; transition: 0.3s; display: flex; flex-direction: column; align-items: center; gap: 8px;
+    position: relative; white-space: nowrap; flex: 0 0 auto;
 }
+.tab-btn::after { content: ''; position: absolute; bottom: -1px; left: 0; width: 0%; height: 2px; background: var(--cyan-neon); transition: 0.3s; }
+.tab-btn:hover { color: #fff; background: rgba(255,255,255,0.02); border-radius: 4px 4px 0 0;}
+.tab-btn.active { color: var(--cyan-neon); text-shadow: 0 0 5px var(--cyan-neon); }
+.tab-btn.active::after { width: 100%; box-shadow: var(--glow-cyan); }
+.tab-btn.done { color: var(--text-light); }
+.tab-btn.done::after { width: 100%; background: var(--magenta-neon); }
 
-/* Estado Selecionado */
-.card-produto.selecionado {
-    border-color: var(--cor-primaria);
-    background-color: #24242d;
+/* GRID DE PRODUTOS */
+.product-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 20px; }
+.product-card {
+    background: var(--bg-panel); border: var(--border-tech); border-radius: 4px;
+    padding: 20px; display: flex; flex-direction: column; transition: 0.3s; position: relative;
 }
+.product-card:hover { transform: translateY(-5px); border-color: var(--cyan-neon); box-shadow: var(--glow-cyan); background: var(--bg-panel-hover); }
+.product-img { width: 100%; height: 140px; object-fit: contain; margin-bottom: 15px; filter: drop-shadow(0 0 5px rgba(255,255,255,0.1)); }
+.product-title { font-family: var(--font-tech); font-size: 0.85rem; margin-bottom: 5px; height: 35px; overflow: hidden;}
+.product-spec { color: var(--cyan-neon); font-size: 0.75rem; background: rgba(0,240,255,0.1); padding: 3px 8px; display: inline-block; border-radius: 2px; margin-bottom: 15px;}
+.product-price { font-family: var(--font-tech); font-size: 1.2rem; color: #fff; margin-bottom: 15px; }
 
-.card-info h3 {
-    font-size: 1.2rem;
-    margin-bottom: 8px;
-    color: var(--texto-principal);
+/* BOTÕES */
+.btn-tech {
+    background: transparent; border: 1px solid var(--cyan-neon); color: var(--cyan-neon);
+    font-family: var(--font-tech); padding: 10px 20px; font-size: 0.85rem; letter-spacing: 1px;
+    cursor: pointer; transition: 0.3s; text-transform: uppercase; width: 100%; font-weight: 700;
 }
+.btn-tech:hover { background: rgba(0, 240, 255, 0.1); box-shadow: var(--glow-cyan); }
+.btn-magenta { border-color: var(--magenta-neon); color: var(--magenta-neon); }
+.btn-magenta:hover { background: rgba(255, 0, 127, 0.1); box-shadow: var(--glow-magenta); }
+.btn-ia { background: transparent; border: 1px solid #ffea00; color: #ffea00; font-family: var(--font-tech); padding: 10px 15px; font-size: 0.75rem; cursor: pointer; transition: 0.3s; border-radius: 4px; font-weight: 700; letter-spacing: 1px;}
+.btn-ia:hover, .btn-ia.active { background: rgba(255,234,0,0.1); box-shadow: 0 0 15px rgba(255,234,0,0.3); }
 
-.card-info .detalhes {
-    font-size: 0.9rem;
-    color: var(--texto-secundario);
-    margin-bottom: 16px;
+/* PAINEL LATERAL */
+.rig-panel {
+    background: rgba(10, 5, 20, 0.8); border: var(--border-tech); backdrop-filter: blur(5px);
+    padding: 25px; position: sticky; top: 100px; height: fit-content; border-radius: 4px;
 }
+.rig-header { font-family: var(--font-tech); font-size: 1.1rem; border-bottom: 1px solid var(--text-muted); padding-bottom: 10px; margin-bottom: 20px; letter-spacing: 2px; }
+.rig-list { list-style: none; display: flex; flex-direction: column; gap: 10px; margin-bottom: 20px;}
+.rig-item {
+    background: rgba(0,0,0,0.5); padding: 10px; border-left: 2px solid var(--text-muted);
+    display: flex; justify-content: space-between; align-items: center; transition: 0.3s;
+}
+.rig-item.filled { border-left-color: var(--cyan-neon); background: linear-gradient(90deg, rgba(0,240,255,0.05) 0%, transparent 100%); }
+.item-details h4 { font-family: var(--font-tech); font-size: 0.6rem; color: var(--magenta-neon); letter-spacing: 1px; margin-bottom: 2px; }
+.item-details p { font-size: 0.8rem; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 180px;}
+.btn-remove { background: transparent; border: none; color: var(--text-muted); cursor: pointer; padding: 5px; transition: 0.3s; font-size: 1rem;}
+.btn-remove:hover { color: var(--magenta-neon); transform: scale(1.1); }
 
-.card-info .preco {
-    font-size: 1.4rem;
-    font-weight: bold;
-    color: var(--cor-sucesso);
-    margin-bottom: 20px;
-}
+/* ENERGIA E IA */
+.total-box { border-top: 1px dashed var(--text-muted); padding-top: 15px; text-align: right; margin-bottom: 20px; }
+.total-box span { display: block; font-family: var(--font-tech); font-size: 0.8rem; color: var(--text-muted); }
+.total-box strong { font-family: var(--font-tech); font-size: 1.8rem; color: var(--cyan-neon); text-shadow: var(--glow-cyan); }
+.wattage-box { margin-top: 15px; background: rgba(0,0,0,0.4); padding: 12px; border-radius: 4px; border: 1px solid rgba(255,255,255,0.1); }
+.wattage-header { display: flex; justify-content: space-between; font-size: 0.75rem; color: var(--text-muted); margin-bottom: 8px; font-family: var(--font-tech); }
+.wattage-bar-bg { width: 100%; height: 6px; background: rgba(255,255,255,0.1); border-radius: 3px; overflow: hidden; }
+.wattage-fill { height: 100%; width: 0%; background: var(--cyan-neon); transition: 0.5s ease; box-shadow: var(--glow-cyan); }
+.wattage-fill.warning { background: #ffea00; box-shadow: 0 0 10px rgba(255,234,0,0.5); }
+.wattage-fill.danger { background: var(--magenta-neon); box-shadow: var(--glow-magenta); }
+.badge-ia { position: absolute; top: -10px; right: -10px; background: var(--magenta-neon); color: #fff; font-size: 0.65rem; padding: 4px 8px; border-radius: 4px; font-family: var(--font-tech); box-shadow: var(--glow-magenta); z-index: 10; animation: pulse 2s infinite; }
+@keyframes pulse { 0% { transform: scale(1); } 50% { transform: scale(1.05); } 100% { transform: scale(1); } }
 
-/* 2. BOTÕES INTERATIVOS */
-.btn-primario, .btn-secundario, .btn-selecionar {
-    display: inline-block;
-    text-decoration: none;
-    font-weight: bold;
-    font-size: 0.95rem;
-    padding: 12px 24px;
-    border-radius: var(--borda-raio);
-    cursor: pointer;
-    transition: background-color 0.15s ease;
-    border: none;
-    text-align: center;
+/* MODAIS */
+.modal-bg {
+    position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+    background: rgba(0,0,0,0.8); backdrop-filter: blur(4px); z-index: 1000;
+    display: flex; justify-content: center; align-items: center;
+    opacity: 0; pointer-events: none; transition: 0.3s;
 }
-
-.btn-primario {
-    background-color: var(--cor-primaria);
-    color: #121214;
+.modal-bg.active { opacity: 1; pointer-events: all; }
+.modal-content {
+    background: var(--bg-darkest); border: 1px solid var(--magenta-neon); padding: 30px;
+    max-width: 450px; text-align: center; box-shadow: var(--glow-magenta); transform: scale(0.9); transition: 0.3s; border-radius: 4px;
 }
-
-.btn-primario:hover {
-    background-color: var(--cor-primaria-hover);
-}
-
-.btn-secundario {
-    background-color: transparent;
-    color: var(--texto-secundario);
-    border: 1px solid #29292e;
-}
-
-.btn-secundario:hover {
-    background-color: var(--bg-secundario);
-    color: var(--texto-principal);
-}
-
-.btn-selecionar {
-    background-color: #29292e;
-    color: var(--texto-principal);
-    width: 100%;
-}
-
-.btn-selecionar:hover {
-    background-color: #323238;
-}
-
-/* Botão Selecionado */
-.card-produto.selecionado .btn-selecionar {
-    background-color: var(--cor-sucesso);
-    color: #121214;
-}
-
-.card-produto.selecionado .btn-selecionar:hover {
-    background-color: var(--cor-sucesso-hover);
-}
-
-.controle-quantidade {
-    display: flex;
-    gap: 10px;
-    margin-top: 15px;
-}
-
-.input-qtd {
-    width: 60px;
-    padding: 8px;
-    background-color: #121214;
-    border: 1px solid #29292e;
-    color: var(--texto-principal);
-    border-radius: var(--borda-raio);
-    text-align: center;
-    font-size: 1rem;
-}
-
-.feedback-add {
-    color: var(--cor-sucesso);
-    font-size: 0.85rem;
-    margin-top: 5px;
-    min-height: 20px; /* Evita que o card pule de tamanho */
-}
+.modal-bg.active .modal-content { transform: scale(1); }
+.modal-title { font-family: var(--font-tech); font-size: 1.2rem; color: #fff; margin: 15px 0; }
+.modal-text { color: var(--text-muted); margin-bottom: 25px; font-size: 0.9rem; line-height: 1.5; }
